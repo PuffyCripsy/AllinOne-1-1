@@ -22,7 +22,7 @@ Open this directory in VS Code, open `index.html` with Live Server, and test in 
 
 ## GitHub Pages
 
-Deployment URL pending. In GitHub, select the publishing branch and root directory under **Settings → Pages**, then add the live URL here.
+[Open the deployed portfolio](https://puffycripsy.github.io/AllinOne-1-1/). GitHub Pages publishes from the `/docs` directory on the `main` branch.
 
 ## Screenshots
 

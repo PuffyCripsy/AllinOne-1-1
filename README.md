@@ -4,10 +4,11 @@
 
 ## 포트폴리오 결과물
 
+- [공개 포트폴리오 웹사이트](https://puffycripsy.github.io/AllinOne-1-1/)
 - [웹페이지 소스](docs/index.html)
 - [실행 방법 및 제출용 스크린샷](docs/README.md)
 
-웹페이지를 로컬에서 보려면 `docs/index.html`을 Live Server로 여세요. 공개 배포 URL은 GitHub Pages를 설정한 뒤 추가합니다.
+웹페이지를 로컬에서 보려면 `docs/index.html`을 Live Server로 여세요.
 
 ## 미션 문서
 
