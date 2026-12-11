@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">PuffyCrispy | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/translations.js" defer></script>
+  <script src="js/project-descriptions.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header id="site-header">
+    <nav class="wrap nav" aria-label="Main navigation" data-i18n-label="navigation">
+      <a class="brand" href="#home">Puffy<span>Crispy</span></a>
+      <button id="theme" class="control" type="button" aria-pressed="false" aria-label="Dark mode" data-i18n-label="theme"><span class="nav-icon" aria-hidden="true">◐</span><span class="nav-control-text" data-i18n="theme">Dark mode</span></button>
+      <button id="language" class="control" type="button" lang="ko">한국어</button>
+      <button id="menu" class="control" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-i18n-label="menu"><span class="nav-control-text" data-i18n="menu">Menu</span><span aria-hidden="true">☰</span></button>
+      <ul id="nav-links">
+        <li><a href="#about" data-i18n="about">About</a></li>
+        <li><a href="#skills" data-i18n="skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="projects">Projects</a></li>
+        <li><a href="#contact" data-i18n="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="eyebrow">WEB DEVELOPMENT PORTFOLIO</p>
+      <h1 id="hero-title"><span data-i18n="greeting">Hello, I’m</span><br><em data-i18n="heroName">PuffyCrispy.</em></h1>
+      <p data-i18n="heroIntro">I’m learning to build for the web, one project at a time.</p>
+      <a class="button" href="#projects"><span data-i18n="viewProjects">View projects</span> <span aria-hidden="true">↘</span></a>
+    </section>
+    <section id="about" class="wrap block about" data-reveal>
+      <div>
+        <h2 data-i18n="aboutHeading">About me</h2>
+        <p data-i18n="aboutIntro">I’m exploring how websites work through hands-on projects with HTML, CSS, and JavaScript. This portfolio brings together what I’m practicing, from responsive layouts to fetching live data.</p>
+      </div>
+      <img src="images/profile.png" width="160" height="160" alt="PuffyCrispy’s GitHub profile avatar" data-i18n-alt="profileAlt">
+    </section>
+    <section id="skills" class="wrap block" data-reveal>
+      <h2 data-i18n="skills">Skills</h2>
+      <ul class="skills">
+        <li data-i18n="semanticHtml">Semantic HTML</li><li data-i18n="responsiveCss">Responsive CSS</li><li>JavaScript</li><li>Git &amp; GitHub</li>
+      </ul>
+    </section>
+    <section id="projects" class="wrap block" data-reveal>
+      <h2 data-i18n="projects">Projects</h2>
+      <p data-i18n="projectsIntro">Public repositories from GitHub.</p>
+      <p id="project-status" role="status">Loading…</p>
+      <button id="retry" class="button" type="button" data-i18n="retry" hidden>Try again</button>
+      <div id="project-grid" class="project-grid" aria-busy="true"></div>
+    </section>
+    <section id="contact" class="wrap block contact" data-reveal>
+      <div>
+        <h2 data-i18n="contact">Contact</h2>
+        <p data-i18n="contactIntro">This demo form validates your message in the browser.</p>
+      </div>
+      <form id="contact-form" novalidate>
+        <label for="name" data-i18n="name">Name</label>
+        <input id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+        <p id="name-error" class="error" aria-live="polite"></p>
+        <label for="email" data-i18n="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+        <p id="email-error" class="error" aria-live="polite"></p>
+        <label for="message" data-i18n="message">Message</label>
+        <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+        <p id="message-error" class="error" aria-live="polite"></p>
+        <button class="button" type="submit" data-i18n="checkMessage">Check message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <small>© 2026 PuffyCrispy</small>
+    <a href="https://github.com/PuffyCripsy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </footer>
+  <button id="back-to-top" class="control" type="button" aria-label="Back to top" data-i18n-label="backToTop" hidden>↑</button>
+</body>
+</html>
