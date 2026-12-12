@@ -1,18 +1,49 @@
 # 코디세이 올인원 1-1: 나를 소개하는 웹페이지 처음부터 만들기
 
-순수 HTML, CSS, JavaScript만으로 반응형 포트폴리오 웹사이트를 처음부터 끝까지 만드는 올인원 1-1 미션 문서입니다. 미션 원문(Markdown)을 그대로 올려 두었습니다.
+PuffyCripsy의 자기소개, 기술 스택, GitHub 프로젝트를 한 페이지에서 볼 수 있는 반응형 포트폴리오입니다. 코디세이 올인원 1-1 미션으로 만들었으며, 사용자 입력과 API 응답에 따라 화면이 어떻게 바뀌는지 순수 HTML, CSS, JavaScript로 구현했습니다.
 
-## 포트폴리오 결과물
+**[배포된 포트폴리오 열기](https://puffycripsy.github.io/AllinOne-1-1/)**
 
-- [공개 포트폴리오 웹사이트](https://puffycripsy.github.io/AllinOne-1-1/)
-- [웹페이지 소스](docs/index.html)
-- [실행 방법 및 제출용 스크린샷](docs/README.md)
+## 사용 기술
 
-웹페이지를 로컬에서 보려면 `docs/index.html`을 Live Server로 여세요.
+| 기술 | 적용 내용 |
+| --- | --- |
+| HTML | 시맨틱 태그로 페이지 영역 구분, 섹션 앵커, 폼 레이블과 이미지 대체 텍스트 |
+| CSS | 모바일 우선 설계, 768px·1024px 분기점, Flexbox 메뉴, Grid 프로젝트 카드, 테마 변수 |
+| JavaScript | DOM 이벤트, 폼 유효성 검사, Fetch API, IntersectionObserver, localStorage |
+| GitHub Pages | `main` 브랜치의 `/docs`에서 정적 사이트 배포 |
+
+## 주요 기능
+
+- **탐색과 스크롤** · 모바일 햄버거 메뉴와 섹션 이동을 제공하고, 스크롤 60px부터 메뉴 배경을 바꾸며 300px부터 맨 위로 가기 버튼을 표시합니다. 섹션 등장 효과의 관찰 임계값은 `0.2`입니다.
+- **다크 모드와 한·영 전환** · 버튼을 누르면 테마 또는 언어 상태가 바뀌고, CSS와 화면 문구에 반영됩니다. 선택값은 `localStorage`에 저장됩니다.
+- **GitHub 프로젝트** · `fetch`와 `async/await`로 공개 저장소를 가져옵니다. 로딩, 카드 목록, 빈 목록, 실패와 재시도 상태를 표시합니다. 호출 제한 응답(`403`)은 실패 상태로 처리합니다.
+- **문의 폼** · 이름, 이메일, 메시지의 필수값과 이메일 형식을 확인합니다. 오류는 해당 입력란 옆에 표시하고, 유효한 제출에는 확인 메시지를 표시합니다. 이메일 발송은 데모 범위 밖입니다.
+
+## 실행과 수정
+
+1. 저장소를 복제하거나 ZIP을 내려받습니다.
+2. VS Code에서 저장소 폴더를 열고, Live Server로 [`docs/index.html`](docs/index.html)을 실행합니다.
+3. [`docs/js/translations.js`](docs/js/translations.js)에서 화면 문구를, [`docs/js/project-descriptions.js`](docs/js/project-descriptions.js)에서 프로젝트별 한·영 설명을 수정할 수 있습니다.
+
+## 시연 예시
+
+| 사용자 이벤트 | 상태 변화 | 화면 반영 |
+| --- | --- | --- |
+| 다크 모드 버튼 클릭 | 테마 전환 후 선택값 저장 | `data-theme`에 맞는 CSS 변수 적용 |
+| 프로젝트 재시도 클릭 | 로딩에서 성공·빈 목록·실패로 변경 | 프로젝트 카드 또는 상태 메시지 표시 |
+| 이메일 입력 또는 폼 제출 | 입력값의 유효 여부 재계산 | 해당 필드의 오류 또는 제출 확인 메시지 표시 |
+
+## 스크린샷
+
+| 데스크톱 | 모바일 | 다크 모드 |
+| --- | --- | --- |
+| [![데스크톱 화면](docs/screenshots/desktop.png)](docs/screenshots/desktop.png) | [![모바일 화면](docs/screenshots/mobile.png)](docs/screenshots/mobile.png) | [![다크 모드 화면](docs/screenshots/dark.png)](docs/screenshots/dark.png) |
 
 ## 미션 문서
 
 - [올인원 1-1: 나를 소개하는 웹페이지 처음부터 만들기](AllinOne_1-1_나를_소개하는_웹페이지_처음부터_만들기.md)
+- [미션 체크리스트](CHECKLIST.md)
 
 ## 미션 요약
 
