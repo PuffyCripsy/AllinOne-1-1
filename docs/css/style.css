@@ -11,7 +11,7 @@
   --error: #9e2931;
   --shadow: 0 8px 24px #18261b12;
   --sans: system-ui, sans-serif;
-  --serif: Georgia, serif;
+  --heading-font: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --gutter: 1.25rem;
   --section-gap: 3rem;
 }
@@ -76,16 +76,16 @@ button { cursor: pointer; }
 .button { background: var(--button-bg); color: var(--button-ink); border-color: transparent; padding: 0.7rem 1rem; font-weight: 650; }
 .hero { padding-block: clamp(3rem, 9vw, 8rem); }
 .eyebrow { color: var(--accent); font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 750; }
-h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--heading-font); font-weight: 700; }
+h1, h2 { line-height: 1.05; margin: 0; }
 h1 { font-size: clamp(2.8rem, 9vw, 8rem); letter-spacing: -0.055em; }
 h1 em { color: var(--accent); }
 html[lang="ko"] {
-  --sans: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --serif: var(--sans);
+  --sans: var(--heading-font);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-html[lang="ko"] :is(h1, h2) { font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
+html[lang="ko"] :is(h1, h2) { line-height: 1.15; letter-spacing: -0.04em; }
 html[lang="ko"] h1 { font-size: min(10vw, 8rem); }
 html[lang="ko"] h1 span { font-style: normal; }
 h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
