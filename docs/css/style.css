@@ -115,8 +115,8 @@ textarea { resize: vertical; }
   .project-grid { gap: 1.35rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-pending { opacity: 0; transform: translateY(1rem); }
-  [data-reveal] { transition: opacity 350ms, transform 350ms; }
+  .reveal-pending { opacity: 0; transform: translateY(40px); }
+  [data-reveal] { transition: opacity 800ms, transform 800ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
