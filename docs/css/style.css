@@ -79,6 +79,15 @@ button { cursor: pointer; }
 h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; }
 h1 { font-size: clamp(2.8rem, 9vw, 8rem); letter-spacing: -0.055em; }
 h1 em { color: var(--accent); }
+html[lang="ko"] {
+  --sans: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --serif: var(--sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[lang="ko"] :is(h1, h2) { font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
+html[lang="ko"] h1 { font-size: min(10vw, 8rem); }
+html[lang="ko"] h1 span { font-style: normal; }
 h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 p { color: var(--muted); }
 .hero > p:not(.eyebrow) { font-size: 1.15rem; margin-block: 1.3rem; }
