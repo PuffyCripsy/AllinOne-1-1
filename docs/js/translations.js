@@ -49,7 +49,7 @@ const translations = {
     eyebrow: '웹 개발 포트폴리오',
     greeting: '안녕하세요,',
     heroName: 'PuffyCripsy',
-    heroEnding: '입니다.',
+    heroEnding: ' 입니다.',
     heroIntro: '프로젝트를 하나씩 만들며 웹 개발을 배우고 있어요.',
     viewProjects: '프로젝트 보기',
     aboutHeading: '자기소개',
