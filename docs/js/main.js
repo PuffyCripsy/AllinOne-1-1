@@ -32,17 +32,17 @@ const applyTheme = (theme) => {
   themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
 };
 
-try {
-  applyTheme(localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light');
-} catch {
-  applyTheme('light');
-}
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let chosenTheme;
+try { chosenTheme = localStorage.getItem('portfolio-theme'); } catch { /* Storage unavailable. */ }
+syncTheme();
+systemTheme.addEventListener('change', syncTheme);
 
 themeButton.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(theme);
+  chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(chosenTheme);
   try {
-    localStorage.setItem('portfolio-theme', theme);
+    localStorage.setItem('portfolio-theme', chosenTheme);
   } catch {
     // The current theme still works when browser storage is unavailable.
   }
@@ -158,7 +158,7 @@ const renderProjects = (state, repositories = []) => {
   projectStatus.textContent = translate(state);
   projectGrid.setAttribute('aria-busy', String(state === 'loading'));
   retryButton.hidden = state !== 'error';
-  projectGrid.innerHTML = repositories.map(projectCard).join('');
+  drawCards(repositories);
 };
 
 const fetchProjects = async () => {
@@ -180,8 +180,16 @@ try {
   applyLanguage('en');
 }
 
+typeIntro();
+const filters = document.createElement('div');
+filters.className = 'repo-filters';
+filters.setAttribute('role', 'group');
+projectStatus.before(filters);
+let selected = '';
+
 languageButton.addEventListener('click', () => {
   applyLanguage(language === 'en' ? 'ko' : 'en');
+  typeIntro();
   renderProjects(projectState, projectRepositories);
   try {
     localStorage.setItem('portfolio-language', language);
@@ -192,3 +200,62 @@ languageButton.addEventListener('click', () => {
 
 retryButton.addEventListener('click', fetchProjects);
 fetchProjects();
+
+function syncTheme() {
+  applyTheme(chosenTheme || (systemTheme.matches ? 'dark' : 'light'));
+}
+
+// Keep the full line in the layout and expose the sentence once to screen readers.
+function typeIntro() {
+  const intro = document.querySelector('[data-i18n="heroIntro"]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sentence = intro.textContent;
+  const accessible = document.createElement('span');
+  accessible.className = 'intro-accessible';
+  accessible.textContent = sentence;
+  const visual = document.createElement('span');
+  visual.setAttribute('aria-hidden', 'true');
+  for (const letter of sentence) {
+    const character = document.createElement('span');
+    character.textContent = letter;
+    visual.append(character);
+  }
+  intro.replaceChildren(accessible, visual);
+  if (visual.animate) {
+    const delay = 1500 / visual.childElementCount;
+    [...visual.children].forEach((character, index) => {
+      character.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 1, delay: index * delay, fill: 'backwards'
+      });
+    });
+  }
+}
+
+function drawCards(repositories) {
+  const languages = [...new Set(repositories.map(repo => repo.language))];
+  if (!languages.includes(selected)) selected = '';
+  filters.hidden = !repositories.length;
+  filters.setAttribute('aria-label', language === 'ko' ? '프로그래밍 언어별 프로젝트' : 'Filter projects by language');
+  filters.replaceChildren();
+  const show = () => {
+    const visible = selected === '' ? repositories : repositories.filter(repo => repo.language === selected);
+    projectGrid.innerHTML = visible.map(projectCard).join('');
+    if (repositories.length) {
+      projectStatus.textContent = language === 'ko' ? `프로젝트 ${visible.length}개` :
+        `${visible.length} project${visible.length === 1 ? '' : 's'}`;
+    }
+  };
+  for (const key of ['', ...languages]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = key === '' ? (language === 'ko' ? '전체' : 'All') : key || translate('noLanguage');
+    button.setAttribute('aria-pressed', String(selected === key));
+    button.addEventListener('click', () => {
+      selected = key;
+      for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+      show();
+    });
+    filters.append(button);
+  }
+  show();
+}

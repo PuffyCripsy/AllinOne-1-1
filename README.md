@@ -53,3 +53,9 @@ PuffyCripsy의 자기소개, 기술 스택, GitHub 프로젝트를 한 페이지
 - **외부 API**: GitHub API(`https://api.github.com/users/{아이디}/repos`)로 저장소 목록을 가져와 Projects 섹션에 렌더링, 로딩·성공·에러·빈 상태 UI 처리
 - **배포**: GitHub Pages
 - **제약 사항**: React·Vue·jQuery·Bootstrap·Tailwind 등 외부 라이브러리 사용 금지 (아이콘·웹 폰트는 허용), `var` 대신 `const`/`let`, 인라인 스타일과 `onclick` 속성 금지
+
+## 선택 과제 구현
+
+- 프로젝트 목록에서 GitHub가 반환한 주 언어를 선택하면 `filter()`로 해당 카드만 표시합니다. 전체 버튼으로 복원하며 한·영 전환 중에도 선택을 유지합니다.
+- 첫 화면의 소개 문장은 처음 열거나 언어를 바꿀 때 약 1.5초 동안 한 글자씩 나타납니다. 동작 줄이기 설정에서는 바로 표시됩니다.
+- 저장된 테마가 없으면 `prefers-color-scheme`으로 기기 설정과 변경을 감지합니다. 직접 선택한 테마를 우선합니다.
