@@ -32,14 +32,14 @@ const applyTheme = (theme) => {
   themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
 };
 
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-let chosenTheme;
-try { chosenTheme = localStorage.getItem('portfolio-theme'); } catch { /* Storage unavailable. */ }
-syncTheme();
-systemTheme.addEventListener('change', syncTheme);
+try {
+  applyTheme(localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light');
+} catch {
+  applyTheme('light');
+}
 
 themeButton.addEventListener('click', () => {
-  chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(chosenTheme);
   try {
     localStorage.setItem('portfolio-theme', chosenTheme);
@@ -200,10 +200,6 @@ languageButton.addEventListener('click', () => {
 
 retryButton.addEventListener('click', fetchProjects);
 fetchProjects();
-
-function syncTheme() {
-  applyTheme(chosenTheme || (systemTheme.matches ? 'dark' : 'light'));
-}
 
 // Keep the full line in the layout and expose the sentence once to screen readers.
 function typeIntro() {
