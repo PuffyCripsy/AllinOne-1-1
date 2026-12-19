@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올인원 1-1 과제 목표 문답</title>
+<meta name="claude:search" content="웹 포트폴리오 미션의 과제 목표 6개를 예상 질문과 답변으로 정리한 학습 페이지입니다. 시맨틱 HTML, Flexbox와 Grid, DOM 이벤트, ES6 문법, fetch와 async/await, 이벤트-상태-렌더링 흐름을 실제 포트폴리오 코드로 설명합니다. 답을 가리고 스스로 말해 보는 연습 모드와, 이벤트가 상태를 바꾸고 화면이 다시 그려지는 과정을 눌러 보는 작은 데모가 있습니다. 면접 예상 질문집이나 코드 리뷰 준비 노트와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf4,#191512);
+  --ink:light-dark(#2a211b,#f5ece3);
+  --muted:light-dark(#6a5b4e,#c4b5a6);
+  --plane:light-dark(#f8eadb,#2a221c);
+  --line:light-dark(#ead6c2,#43372d);
+  --code:light-dark(#fdf3e8,#221c17);
+  --blue:light-dark(#2f5d62,#24474b);
+  --mark:#ffe600;
+  --c:#2f5d62;
+  --warm:#e0894e;
+  --sans:"Hanken Grotesk","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.9em}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.015em}
+h3{font-size:18px;line-height:1.4}
+p{margin:.6em 0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+
+/* top */
+.top{padding-bottom:0}
+.top p.lead{max-width:62ch;color:var(--muted);font-size:17px}
+.meta{font-size:14px;color:var(--muted)}
+nav.scroll{display:flex;gap:6px;padding-block:14px;margin-top:18px;border-top:1px solid var(--line)}
+nav.scroll a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);text-decoration:none;font-size:15px;white-space:nowrap}
+nav.scroll a{border-color:var(--c);border-width:1px 1px 3px}
+nav.scroll a:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+/* hero demo */
+.hero{background:var(--warm);color:#2b1a0e}
+.hero .note{color:#4a2a12}
+.hero code{color:inherit}
+.hero .step code,.hero .stage code{color:inherit}
+.hero .in{display:grid;gap:28px}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}}
+.hero h2{font-size:clamp(24px,2.6vw,32px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{min-height:44px;padding:8px 14px;border:1px solid #2e1a0c;background:transparent;color:#2e1a0c}
+.tabs button[aria-pressed=true]{background:#2b1a0e;color:#fff;font-weight:700}
+.hero :focus-visible{outline-color:#2e1a0c}
+.flow{display:grid;gap:10px}
+@media(min-width:620px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--bg);border:1px solid var(--line);padding:14px;position:relative;transition:background .25s}
+.step b{display:block;font-size:14px;color:var(--muted);font-weight:500}
+.step code{display:block;margin-top:6px;font-size:13.5px;line-height:1.5}
+.step.on{background:#2f5d62;color:#fff;border-color:#2f5d62}
+.step.on b{color:#f8eadb}
+.stage{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:16px;display:grid;gap:12px}
+.step{color:var(--ink)}
+.stage .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage .ctl button{min-height:44px;padding:8px 14px;border:1px solid #2f5d62;background:#2f5d62;color:#fff;font-weight:700}
+.stage .ctl button.alt{background:transparent;color:var(--ink)}
+.mini{border:1px solid var(--line);padding:14px;min-height:96px;transition:background .3s,color .3s}
+.mini.dark{background:#191512;color:#f5ece3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+.cards span{border:1px solid currentColor;padding:8px;font-size:14px}
+.mini label{display:block;font-weight:500;font-size:15px}
+.mini input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+.mini input[aria-invalid=true]{border-color:#c1121f}
+.err{color:#c1121f;font-size:14px;min-height:1.4em;margin:.3em 0 0}
+:root[data-theme=dark] .err{color:#ff8a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .err{color:#ff8a8f}}
+.note{font-size:14px;color:var(--muted)}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-block:18px}
+.bar button{min-height:44px;padding:8px 16px;border:2px solid var(--warm);background:transparent;font-weight:700}
+.bar button[aria-pressed=true]{background:var(--warm);color:#2b1a0e}
+
+/* goals */
+.goal{border-bottom:1px solid var(--line)}
+.goal .in{display:grid;gap:24px}
+@media(min-width:980px){.goal .in{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.goal .head{position:sticky;top:20px;align-self:start}}
+.goal{border-top:6px solid var(--c)}
+.tag{display:inline-block;font-size:14px;color:#fff;background:var(--c);font-weight:700;padding:3px 10px;margin:0 0 12px}
+.quote{border-left:4px solid var(--c);padding-left:14px;color:var(--muted);margin:14px 0}
+.key{background:color-mix(in srgb,var(--warm) 20%,var(--bg));padding:14px 16px;margin-top:14px}
+.key strong{display:block;font-size:14px;color:var(--c);font-weight:700}
+:root[data-theme=dark]{--c:#8cc2bf}:root[data-theme=dark] .tag{color:#191512}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c:#8cc2bf}:root:not([data-theme=light]) .tag{color:#191512}}
+.qa{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.qa li{border-top:1px solid var(--line);padding-top:18px}
+.qa h3::before{content:"Q. ";color:var(--c)}
+.qa li{border-top-color:color-mix(in srgb,var(--c) 35%,var(--line))}
+.ans{margin-top:8px}
+.ans>p:first-child::before{content:"A. ";font-weight:700}
+.ans ul{margin:.4em 0;padding-left:1.2em}
+.ans li{border:0;padding:0;margin:.25em 0}
+.snip{margin-top:10px;border:1px solid var(--line);background:var(--code)}
+.snip header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.snip header button{min-height:36px;padding:4px 12px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.snip pre{margin:0;padding:12px;font:13.5px/1.55 var(--mono)}
+.follow{margin-top:10px;font-size:15px;color:var(--muted)}
+.follow{background:var(--plane);padding:12px 14px}
+.follow b{color:var(--c);font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+
+/* practice mode */
+body.practice .ans{filter:blur(7px);cursor:pointer;user-select:none}
+body.practice .ans.show{filter:none;cursor:auto;user-select:auto}
+body.practice .ans *{pointer-events:none}
+body.practice .ans.show *{pointer-events:auto}
+
+footer.band{font-size:14px;color:#f8eadb;background:var(--blue)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+  <div class="in">
+    <h1>올인원 1-1 과제 목표 문답</h1>
+    <p class="lead">미션 3장 「과제 목표」에 나온 여섯 가지를 스스로 설명할 수 있도록, 목표마다 나올 만한 질문과 답을 정리했습니다. 답변은 일반론이 아니라 <code>PuffyCripsy/AllinOne-1-1</code>의 실제 코드(<code>docs/</code>)를 근거로 듭니다.</p>
+    <p class="meta">기준: 미션 파일 「나를 소개하는 웹페이지 처음부터 만들기」와 저장소 main 브랜치 커밋 76983bb</p>
+    <nav class="scroll" aria-label="목표 바로가기">
+      <a href="#demo">흐름 데모</a>
+      <a href="#g1">시맨틱 HTML</a>
+      <a href="#g2">Flexbox · Grid</a>
+      <a href="#g3">DOM · 이벤트</a>
+      <a href="#g4">ES6+ · 배열 메서드</a>
+      <a href="#g5">fetch · async/await</a>
+      <a href="#g6">이벤트 → 상태 → DOM</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="demo" aria-labelledby="demo-title">
+  <div class="in">
+    <div>
+      <h2 id="demo-title">모든 목표는 결국 한 흐름으로 모입니다</h2>
+      <p>사용자가 무언가를 하면(<b>이벤트</b>) 화면을 결정하는 값이 바뀌고(<b>상태</b>), 그 값에 맞게 화면을 다시 그립니다(<b>DOM 업데이트</b>). 시맨틱 HTML은 그릴 자리를, CSS는 모양을, JavaScript는 이 순환을 맡습니다.</p>
+      <p>오른쪽에서 버튼을 눌러 보세요. 각 단계에 적힌 코드는 포트폴리오의 <code>main.js</code>에서 그대로 가져왔습니다.</p>
+      <p class="note">데모는 실제 사이트를 흉내 낸 축소판이며, GitHub API를 실제로 호출하지 않습니다.</p>
+    </div>
+    <div>
+      <div class="tabs" role="group" aria-label="데모 선택">
+        <button type="button" data-tab="theme" aria-pressed="true">다크 모드</button>
+        <button type="button" data-tab="api" aria-pressed="false">프로젝트 불러오기</button>
+        <button type="button" data-tab="form" aria-pressed="false">이메일 검사</button>
+      </div>
+      <div class="flow" aria-live="polite">
+        <div class="step" id="s1"><b>이벤트</b><span id="s1t"></span><code id="s1c"></code></div>
+        <div class="step" id="s2"><b>상태</b><span id="s2t"></span><code id="s2c"></code></div>
+        <div class="step" id="s3"><b>DOM 업데이트</b><span id="s3t"></span><code id="s3c"></code></div>
+      </div>
+      <div class="stage">
+        <div class="ctl" id="ctl"></div>
+        <div class="mini" id="mini"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" style="padding-block:0">
+  <div class="in bar">
+    <p class="note" style="margin:0">답을 가린 채 질문만 보고 소리 내어 설명해 본 뒤, 답을 눌러 맞춰 보세요.</p>
+    <button type="button" id="practice" aria-pressed="false">답 가리고 연습하기</button>
+  </div>
+</div>
+
+<main id="goals"></main>
+
+<footer class="band">
+  <div class="in">
+    <p>출처: 미션 파일의 3장 과제 목표, 4장 기능 요구 사항, 7장 제약 사항과 저장소 <code>docs/index.html</code>, <code>docs/css/style.css</code>, <code>docs/js/main.js</code>. 코드 인용은 이해를 돕기 위해 일부를 줄였습니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- 과제 목표 데이터 ---------- */
+const goals = [
+{
+  id:'g1', tag:'과제 목표 1 · HTML', title:'시맨틱 태그를 쓰는 이유와 구조 설계 기준',
+  quote:'HTML에서 시맨틱 태그를 왜 사용하는지 또한 본인이 어떤 기준으로 구조를 설계했는지 설명할 수 있다.',
+  key:'태그 이름이 곧 역할 설명입니다. 브라우저, 스크린 리더, 검색 엔진, 그리고 다음에 코드를 읽을 사람이 div 더미가 아닌 "머리말, 메뉴, 본문, 주제, 독립 콘텐츠, 꼬리말"로 페이지를 이해합니다.',
+  qa:[
+    {q:'시맨틱 태그를 왜 쓰나요? div만으로도 화면은 똑같이 만들 수 있지 않나요?',
+     a:`<p>화면 모양은 같아도 <b>의미</b>가 다릅니다. div는 아무 뜻이 없는 상자라서, 기계는 어디가 메뉴이고 어디가 본문인지 알 수 없습니다.</p>
+        <ul><li><b>접근성</b>: 스크린 리더가 header, nav, main, footer를 "랜드마크"로 인식해 바로 건너뛸 수 있습니다.</li>
+        <li><b>검색 엔진</b>: main, article 안의 내용을 핵심 콘텐츠로 해석합니다.</li>
+        <li><b>유지보수</b>: <code>&lt;div class="nav"&gt;</code>보다 <code>&lt;nav&gt;</code>가 코드만 봐도 역할이 드러납니다.</li></ul>`},
+    {q:'본인 페이지는 어떤 기준으로 구조를 나눴나요?',
+     a:`<p>"페이지 전체에 공통인가, 이 페이지만의 내용인가"로 먼저 나누고, 본문은 "제목을 붙일 수 있는 주제 단위"로 나눴습니다.</p>
+        <ul><li><code>header &gt; nav</code>: 어느 섹션에서나 쓰는 전역 이동 메뉴와 테마·언어·햄버거 버튼</li>
+        <li><code>main</code>: 이 페이지 고유의 내용. Hero와 4개 섹션을 담습니다.</li>
+        <li><code>section</code>: About, Skills, Projects, Contact. 섹션마다 h2 제목이 있고 id가 있어 앵커 링크 목적지가 됩니다.</li>
+        <li><code>article</code>: 프로젝트 카드. 페이지에서 떼어 내도 혼자 의미가 통하는 독립 콘텐츠라서 article입니다.</li>
+        <li><code>footer</code>: 저작권과 GitHub 링크</li></ul>`,
+     code:{file:'docs/index.html (요약)', src:`<header id="site-header">
+  <nav class="wrap nav" aria-label="Main navigation"> … </nav>
+</header>
+<main id="home">
+  <section class="hero wrap" aria-labelledby="hero-title"> … </section>
+  <section id="about" class="wrap block about" data-reveal> … </section>
+  <section id="skills" …> … </section>
+  <section id="projects" …> … </section>
+  <section id="contact" …> … </section>
+</main>
+<footer class="wrap footer"> … </footer>`}},
+    {q:'section과 div, section과 article은 어떻게 구분하나요?',
+     a:`<p><b>section</b>은 제목을 가진 주제 묶음, <b>article</b>은 그 자체로 완결된 콘텐츠, <b>div</b>는 의미 없이 스타일·배치만을 위한 묶음입니다.</p>
+        <p>예를 들어 About 섹션 안에서 제목과 소개 문단을 감싼 <code>&lt;div&gt;</code>는 Grid로 사진과 나란히 놓기 위한 상자일 뿐이라 div가 맞습니다. 반면 GitHub 저장소 카드는 JS에서 <code>&lt;article class="project-card"&gt;</code>로 만듭니다.</p>`},
+    {q:'접근성을 위해 HTML에서 따로 신경 쓴 부분은요?',
+     a:`<p>미션이 요구한 <code>for</code>–<code>id</code> 연결과 <code>alt</code>에 더해, 오류 메시지와 상태 알림까지 연결했습니다.</p>
+        <ul><li><code>&lt;label for="email"&gt;</code> ↔ <code>&lt;input id="email"&gt;</code>: 레이블을 누르면 입력란에 포커스가 가고, 스크린 리더가 입력란 이름을 읽습니다.</li>
+        <li><code>aria-describedby="email-error"</code>: 입력란과 그 아래 오류 문구를 연결합니다.</li>
+        <li><code>role="status"</code>, <code>aria-live="polite"</code>: 로딩·오류·제출 결과가 바뀌면 화면을 보지 않아도 알려 줍니다.</li>
+        <li>프로필 이미지 <code>alt</code>는 "PuffyCrispy’s GitHub profile avatar"처럼 무엇인지 설명합니다.</li></ul>`,
+     code:{file:'docs/index.html', src:`<label for="email" data-i18n="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email"
+       aria-describedby="email-error" required>
+<p id="email-error" class="error" aria-live="polite"></p>`}}
+  ],
+  follow:'form에 <code>novalidate</code>를 붙인 이유는? 브라우저 기본 말풍선 대신 JS로 직접 검증하고, 오류를 입력란 옆에 미션 요구대로 표시하려고.'
+},
+{
+  id:'g2', tag:'과제 목표 2 · CSS', title:'Flexbox와 Grid의 차이, 그리고 선택 기준',
+  quote:'CSS에서 Flexbox와 Grid의 차이, 그리고 언제 각각을 선택해야 하는지 설명할 수 있다.',
+  key:'Flexbox는 한 줄(1차원)로 늘어놓는 도구, Grid는 행과 열의 틀(2차원)을 먼저 짜고 채우는 도구입니다. "내용이 크기를 정한다"면 Flex, "틀이 크기를 정한다"면 Grid.',
+  qa:[
+    {q:'Flexbox와 Grid는 무엇이 다른가요?',
+     a:`<p><b>Flexbox</b>는 가로든 세로든 한 축을 따라 요소를 배치하고, 남는 공간을 어떻게 나눌지 정합니다. 각 요소의 크기는 주로 내용이 정합니다.</p>
+        <p><b>Grid</b>는 부모에 행과 열을 먼저 정의하고 그 칸에 요소를 넣습니다. 여러 줄이 되어도 열이 정확히 맞춰집니다.</p>`},
+    {q:'포트폴리오에서는 어디에 무엇을 썼고, 왜 그렇게 골랐나요?',
+     a:`<p>"한 줄로 흐르는 것"은 Flex, "칸을 맞춰야 하는 것"은 Grid로 골랐습니다.</p>
+        <table class="stack"><thead><tr><th>위치</th><th>방식</th><th>이유</th></tr></thead><tbody>
+        <tr><td>네비게이션 <code>.nav</code></td><td>Flex</td><td>로고·버튼·메뉴가 한 줄. 로고에 <code>margin-right:auto</code>를 줘서 나머지를 오른쪽으로 밀어냄</td></tr>
+        <tr><td>기술 태그 <code>.skills</code></td><td>Flex + wrap</td><td>태그 길이가 제각각이라 내용 크기대로 흐르다 줄바꿈</td></tr>
+        <tr><td>Footer</td><td>Flex</td><td><code>space-between</code>으로 저작권은 왼쪽, 링크는 오른쪽</td></tr>
+        <tr><td>프로젝트 카드 <code>.project-grid</code></td><td>Grid</td><td>카드 폭을 같게 맞추고 화면 폭에 따라 열 수만 자동으로 바뀌게</td></tr>
+        <tr><td>About · Contact</td><td>Grid</td><td>768px 이상에서 글과 사진, 소개와 폼을 2열로 나눔</td></tr>
+        </tbody></table>`,
+     code:{file:'docs/css/style.css', src:`.nav { display: flex; align-items: center; gap: 0.5rem; }
+.brand { margin-right: auto; }   /* 로고 왼쪽, 나머지 오른쪽 */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}`}},
+    {q:'repeat(auto-fit, minmax(…))는 정확히 어떻게 동작하나요? min(100%, 16rem)은 왜 넣었나요?',
+     a:`<p><code>minmax(16rem, 1fr)</code>는 "카드는 최소 16rem, 남는 공간은 똑같이 나눠 가짐"이라는 뜻이고, <code>auto-fit</code>은 그 조건으로 한 줄에 들어갈 수 있는 만큼 열을 만듭니다. 그래서 미디어 쿼리 없이도 화면이 넓으면 3열, 좁으면 1열이 됩니다.</p>
+        <p><code>min(100%, 16rem)</code>은 화면 폭이 16rem(256px)보다 좁은 기기에서 카드가 화면 밖으로 넘쳐 가로 스크롤이 생기는 것을 막습니다.</p>`},
+    {q:'모바일 퍼스트는 어떻게 적용했고, 햄버거 메뉴는 CSS에서 어떻게 처리했나요?',
+     a:`<p>기본 스타일을 모바일 기준으로 쓰고, <code>@media (min-width: 768px)</code>와 <code>(min-width: 1024px)</code>에서 넓은 화면용 규칙을 <b>덧붙였습니다</b>.</p>
+        <ul><li>기본: <code>#nav-links { display: none; }</code>, JS가 <code>.active</code>를 붙이면 <code>display: grid</code>로 드롭다운처럼 펼침</li>
+        <li>768px 이상: 햄버거 버튼 <code>#menu</code>를 숨기고 메뉴를 <code>display: flex</code>로 한 줄 표시</li>
+        <li>1024px 이상: 여백(<code>--gutter</code>, <code>--section-gap</code>)과 카드 간격만 넓힘</li></ul>
+        <p>색·간격을 <code>:root</code> CSS 변수로 두었기 때문에, 미디어 쿼리 안에서는 변수 값만 바꾸면 됩니다.</p>`}
+  ],
+  follow:'Grid로 네비게이션을 만들 수도 있지 않나요? 가능하지만, 메뉴는 항목 수와 글자 길이가 내용에 따라 달라지는 한 줄 배치라 Flex가 더 단순합니다.'
+},
+{
+  id:'g3', tag:'과제 목표 3 · JavaScript DOM', title:'querySelector로 고르고 addEventListener로 연결하는 흐름',
+  quote:'querySelector로 DOM을 선택하고, addEventListener로 이벤트를 연결하는 흐름을 설명할 수 있다.',
+  key:'고른다 → 듣는다 → 바꾼다. 요소를 querySelector로 찾아 변수에 담고, addEventListener로 이벤트가 일어날 때 실행할 함수를 등록하고, 그 함수 안에서 classList·textContent 등으로 DOM을 바꿉니다.',
+  qa:[
+    {q:'햄버거 메뉴를 예로 들어, 클릭부터 화면 변화까지 순서대로 설명해 보세요.',
+     a:`<p>세 단계입니다.</p>
+        <ul><li><b>선택</b>: <code>document.querySelector('#menu')</code>로 버튼을, <code>'#nav-links'</code>로 메뉴 목록을 찾아 상수에 담습니다.</li>
+        <li><b>연결</b>: 버튼에 <code>addEventListener('click', …)</code>로 클릭 때 실행할 화살표 함수를 등록합니다.</li>
+        <li><b>변경</b>: 함수 안에서 <code>classList.toggle('active')</code>로 클래스를 붙였다 뗍니다. CSS가 <code>.active</code>일 때만 메뉴를 보여 줍니다. toggle의 반환값(열림 여부)을 <code>aria-expanded</code>에도 반영합니다.</li></ul>`,
+     code:{file:'docs/js/main.js', src:`const menuButton = document.querySelector('#menu');
+const menu = document.querySelector('#nav-links');
+
+menuButton.addEventListener('click', () => {
+  const open = menu.classList.toggle('active');
+  menuButton.setAttribute('aria-expanded', String(open));
+});`}},
+    {q:'querySelector와 querySelectorAll은 어떻게 다르게 썼나요?',
+     a:`<p><code>querySelector</code>는 조건에 맞는 <b>첫 번째 요소 하나</b>, <code>querySelectorAll</code>은 <b>모든 요소의 목록(NodeList)</b>을 돌려줍니다. 목록은 <code>forEach</code>로 하나씩 처리합니다.</p>
+        <p>예: 메뉴 안의 링크를 누르면 모바일 메뉴가 닫히도록, 링크 전부에 같은 함수를 연결했습니다.</p>`,
+     code:{file:'docs/js/main.js', src:`menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));`}},
+    {q:'HTML의 onclick 속성 대신 addEventListener를 쓰는 이유는요?',
+     a:`<ul><li><b>역할 분리</b>: HTML은 구조, JS는 동작만 담당합니다. HTML을 고칠 때 동작 코드가 섞여 있지 않습니다.</li>
+        <li><b>여러 개 등록</b>: 같은 요소, 같은 이벤트에 함수를 여러 개 붙일 수 있습니다. onclick은 하나만 됩니다.</li>
+        <li><b>옵션</b>: 스크롤 이벤트에 <code>{ passive: true }</code>를 줘서 스크롤 성능을 해치지 않게 했습니다.</li></ul>`},
+    {q:'script 태그에 defer를 붙인 이유는요? 없으면 어떤 문제가 생기나요?',
+     a:`<p><code>defer</code>가 없으면 head에 있는 스크립트가 HTML보다 먼저 실행되어, 아직 만들어지지 않은 <code>#menu</code>를 찾다가 <code>null</code>이 나오고 <code>addEventListener</code>에서 오류가 납니다.</p>
+        <p><code>defer</code>는 HTML을 끝까지 읽은 뒤, 적힌 순서대로 실행합니다. 그래서 <code>translations.js</code> → <code>project-descriptions.js</code> → <code>main.js</code> 순서가 보장되고, main.js에서 번역 객체를 바로 쓸 수 있습니다.</p>`},
+    {q:'미션이 요구한 이벤트(click, submit, scroll, input)는 각각 어디에 썼나요?',
+     a:`<table class="stack"><thead><tr><th>이벤트</th><th>요소</th><th>하는 일</th></tr></thead><tbody>
+        <tr><td><code>click</code></td><td>테마·언어·햄버거·맨 위로·재시도·필터 버튼</td><td>상태 전환, 다시 그리기</td></tr>
+        <tr><td><code>submit</code></td><td>문의 폼</td><td><code>event.preventDefault()</code>로 새로고침을 막고 전체 검증</td></tr>
+        <tr><td><code>scroll</code></td><td>window</td><td>60px부터 헤더 배경, 300px부터 맨 위로 버튼</td></tr>
+        <tr><td><code>input</code></td><td>이름·이메일·메시지</td><td>입력할 때마다 해당 필드만 다시 검증</td></tr>
+        <tr><td><code>keydown</code></td><td>헤더</td><td>Esc로 열린 메뉴 닫기 (추가 구현)</td></tr>
+        </tbody></table>`}
+  ],
+  follow:'<code>event.preventDefault()</code>는 무엇을 막나요? 폼 제출의 기본 동작인 "서버로 전송하며 페이지 새로고침"을 막아, JS가 결과를 같은 화면에 보여 줄 수 있게 합니다.'
+},
+{
+  id:'g4', tag:'과제 목표 4 · ES6+', title:'화살표 함수, 구조분해 할당, map과 filter',
+  quote:'화살표 함수, 구조분해 할당, 배열 메서드(map/filter)가 왜 필요하고 어떻게 사용하는지 설명할 수 있다.',
+  key:'모두 "데이터를 화면으로 바꾸는 코드"를 짧고 실수 없이 쓰기 위한 문법입니다. 구조분해로 필요한 값만 꺼내고, map으로 데이터 배열을 HTML 배열로 바꾸고, filter로 조건에 맞는 것만 남깁니다.',
+  qa:[
+    {q:'화살표 함수는 왜 쓰나요? 일반 function과 무엇이 다른가요?',
+     a:`<p>이벤트 핸들러나 배열 메서드에 넘기는 짧은 함수를 간결하게 쓸 수 있습니다. 또 자기만의 <code>this</code>를 만들지 않아 바깥 <code>this</code>를 그대로 씁니다.</p>
+        <p>반대로 <code>typeIntro</code>, <code>drawCards</code>는 <code>function</code> 선언으로 썼습니다. 함수 선언은 <b>호이스팅</b>되어, 파일 아래쪽에 정의돼 있어도 위에서 먼저 <code>typeIntro()</code>를 호출할 수 있습니다. 반면 <code>const</code>로 만든 화살표 함수는 선언보다 먼저 부르면 오류가 납니다.</p>`,
+     code:{file:'docs/js/main.js', src:`const translate = (key) => translations[language][key] ?? '';
+const closeMenu = () => {
+  menu.classList.remove('active');
+  menuButton.setAttribute('aria-expanded', 'false');
+};`}},
+    {q:'구조분해 할당은 어디에, 왜 썼나요? 이름을 바꾼 이유도 설명해 주세요.',
+     a:`<p>GitHub API가 돌려주는 저장소 객체에는 필드가 수십 개 있지만, 카드에는 5개만 필요합니다. 함수 매개변수에서 바로 구조분해하면 필요한 값이 무엇인지 첫 줄에 드러납니다.</p>
+        <ul><li><code>language: repositoryLanguage</code>: 이미 전역에 한·영 전환용 <code>language</code> 변수가 있어서, 이름이 겹치지 않게 바꿨습니다.</li>
+        <li><code>stargazers_count: stars</code>, <code>html_url: url</code>: API의 snake_case 이름을 읽기 쉬운 이름으로 바꿨습니다.</li></ul>
+        <p>Intersection Observer 콜백에서도 <code>({ target, isIntersecting })</code>로 필요한 두 값만 꺼냈습니다.</p>`,
+     code:{file:'docs/js/main.js', src:`const projectCard = ({ name, description, language: repositoryLanguage,
+                      stargazers_count: stars, html_url: url }) => \`
+  <article class="project-card">
+    <h3><a href="\${escapeHtml(href)}" …>\${escapeHtml(name)} ↗</a></h3>
+    …
+  </article>\`;`}},
+    {q:'map, filter, forEach는 각각 어디에 썼고, 어떻게 다른가요?',
+     a:`<ul><li><b>map</b>: 배열의 각 원소를 바꿔 <b>같은 길이의 새 배열</b>을 돌려줍니다. 저장소 배열 → 카드 HTML 문자열 배열 → <code>join('')</code> → <code>innerHTML</code>.</li>
+        <li><b>filter</b>: 조건이 참인 원소만 남긴 <b>새 배열</b>을 돌려줍니다. 언어 필터 버튼과, 폼 제출 때 "검증에 실패한 필드만 모으기"에 썼습니다.</li>
+        <li><b>forEach</b>: 반환값 없이 각 원소에 <b>작업만</b> 합니다. 이벤트 연결, 번역 문구 교체처럼 결과 배열이 필요 없는 곳에 썼습니다.</li></ul>
+        <p>map과 filter는 원본 배열을 바꾸지 않기 때문에, 필터를 바꿔도 <code>repositories</code> 원본은 그대로 남아 "전체" 버튼으로 돌아갈 수 있습니다.</p>`,
+     code:{file:'docs/js/main.js', src:`const visible = selected === ''
+  ? repositories
+  : repositories.filter(repo => repo.language === selected);
+projectGrid.innerHTML = visible.map(projectCard).join('');
+
+const invalidFields = fields.filter((field) => !validate(field));`}},
+    {q:'템플릿 리터럴로 HTML을 만들 때 escapeHtml을 거친 이유는요?',
+     a:`<p>저장소 이름과 설명은 외부(GitHub)에서 온 데이터입니다. 그대로 <code>innerHTML</code>에 넣으면, 설명에 <code>&lt;img onerror=…&gt;</code> 같은 문자열이 있을 때 스크립트가 실행될 수 있습니다(XSS). <code>escapeHtml</code>은 <code>textContent</code>에 한 번 넣었다 꺼내는 방식으로 <code>&lt;</code>, <code>&amp;</code>, <code>"</code>를 안전한 문자로 바꿉니다. 링크도 <code>https://github.com</code> 주소인지 확인한 뒤에만 씁니다.</p>`}
+  ],
+  follow:'<code>[...new Set(repositories.map(repo => repo.language))]</code>는 무엇을 하나요? 저장소 언어 목록을 뽑은 뒤 Set으로 중복을 없애고, 다시 배열로 펼쳐 필터 버튼 목록을 만듭니다.'
+},
+{
+  id:'g5', tag:'과제 목표 5 · 비동기', title:'fetch와 async/await, 그리고 로딩·성공·실패 UI',
+  quote:'fetch와 async/await로 비동기 데이터를 가져오고, 로딩/성공/실패 상태를 UI로 어떻게 표현했는지 설명할 수 있다.',
+  key:'요청 전에 "로딩"으로 그리고, 응답을 기다린 뒤 결과에 따라 "성공·빈 목록·오류" 중 하나로 다시 그립니다. 네 상태 모두 같은 renderProjects 함수 하나가 그립니다.',
+  qa:[
+    {q:'fetchProjects 함수가 실행되는 순서를 설명해 보세요.',
+     a:`<ul><li><code>renderProjects('loading')</code>: 먼저 화면을 로딩 상태로 바꿉니다.</li>
+        <li><code>await fetch(endpoint, …)</code>: 응답이 올 때까지 이 함수만 멈춰 기다립니다. 그동안 페이지의 다른 동작은 계속됩니다.</li>
+        <li><code>response.ok</code>가 아니면 직접 <code>throw</code>합니다.</li>
+        <li><code>await response.json()</code>으로 본문을 읽고, 배열인지 확인합니다.</li>
+        <li>길이가 있으면 <code>'success'</code>, 0이면 <code>'empty'</code>로 그립니다.</li>
+        <li>중간 어디서든 오류가 나면 <code>catch</code>에서 <code>'error'</code>로 그립니다.</li></ul>`,
+     code:{file:'docs/js/main.js', src:`const fetchProjects = async () => {
+  renderProjects('loading');
+  try {
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error(\`GitHub HTTP \${response.status}\`);
+    const repositories = await response.json();
+    if (!Array.isArray(repositories)) throw new Error('Unexpected repository response');
+    renderProjects(repositories.length ? 'success' : 'empty', repositories);
+  } catch {
+    renderProjects('error');
+  }
+};`}},
+    {q:'response.ok는 왜 따로 확인하나요? try/catch만으로는 부족한가요?',
+     a:`<p><code>fetch</code>는 <b>네트워크 자체가 실패했을 때만</b> 오류를 던집니다. 서버가 404나 403을 보내도 "응답은 받았다"고 보고 정상 처리합니다. 그래서 상태 코드가 200번대인지 <code>response.ok</code>로 확인하고, 아니면 직접 <code>throw</code>해서 catch로 보내야 합니다.</p>
+        <p>미션의 주의사항인 <b>레이트 리밋</b>(인증 없이 시간당 60회, 초과 시 403)도 이 경로로 오류 화면이 됩니다.</p>`},
+    {q:'네 가지 상태는 화면에서 각각 어떻게 보이나요?',
+     a:`<table class="stack"><thead><tr><th>상태</th><th>화면</th><th>코드</th></tr></thead><tbody>
+        <tr><td>로딩</td><td>"Loading…" 문구</td><td><code>#project-status</code> 문구, 그리드에 <code>aria-busy="true"</code></td></tr>
+        <tr><td>성공</td><td>프로젝트 카드 목록과 언어 필터, "프로젝트 N개"</td><td><code>drawCards</code>가 <code>map</code>으로 카드 생성</td></tr>
+        <tr><td>빈 목록</td><td>"No projects to display"</td><td>필터 숨김, 카드 없음</td></tr>
+        <tr><td>오류</td><td>"Could not load projects" + 재시도 버튼</td><td><code>retryButton.hidden = state !== 'error'</code></td></tr>
+        </tbody></table>
+        <p>재시도 버튼은 <code>fetchProjects</code>를 다시 연결해 두었기 때문에, 누르면 로딩부터 다시 시작합니다. 미션은 스피너 또는 "로딩 중..." 텍스트를 허용하며, 이 사이트는 텍스트 방식입니다.</p>`},
+    {q:'async/await는 .then() 체인과 비교해 어떤 점이 좋나요?',
+     a:`<p>비동기 코드를 위에서 아래로 읽히는 동기 코드처럼 쓸 수 있고, 오류 처리도 익숙한 <code>try/catch</code> 하나로 모을 수 있습니다. <code>.then().then().catch()</code>보다 "로딩 → 요청 → 검사 → 그리기" 순서가 눈에 잘 들어옵니다.</p>`}
+  ],
+  follow:'<code>AbortSignal.timeout(12000)</code>은 왜 넣었나요? 응답이 오지 않으면 12초 뒤 요청을 끊고 오류 상태로 바꿔, 로딩 문구가 영원히 떠 있는 상황을 막습니다.'
+},
+{
+  id:'g6', tag:'과제 목표 6 · 상태와 렌더링', title:'하나의 기능에서 이벤트 → 상태 변경 → DOM 업데이트',
+  quote:'"하나의 기능"을 만들기 위해 이벤트 → 상태 변경 → DOM 업데이트가 어떻게 연결되는지 설명할 수 있다. (React의 상태-렌더링 흐름의 기초)',
+  key:'이벤트 핸들러는 화면을 직접 이리저리 고치지 않고 "상태"만 바꿉니다. 그 상태를 보고 화면을 그리는 함수를 따로 두면, 같은 상태는 항상 같은 화면이 됩니다. React의 setState와 재렌더링이 바로 이 구조입니다.',
+  qa:[
+    {q:'여기서 말하는 "상태"란 무엇인가요? 포트폴리오에는 어떤 상태가 있나요?',
+     a:`<p>상태는 <b>지금 화면이 어떻게 보여야 하는지 결정하는 값</b>입니다.</p>
+        <table class="stack"><thead><tr><th>기능</th><th>이벤트</th><th>상태</th><th>DOM 업데이트</th></tr></thead><tbody>
+        <tr><td>다크 모드</td><td>테마 버튼 click</td><td><code>root.dataset.theme</code> (+ localStorage)</td><td><code>[data-theme="dark"]</code> CSS 변수가 전체 색을 바꿈</td></tr>
+        <tr><td>프로젝트</td><td>페이지 로드, 재시도 click</td><td><code>projectState</code>, <code>projectRepositories</code></td><td>상태 문구, 카드, 재시도 버튼 표시</td></tr>
+        <tr><td>폼 검증</td><td>input, submit</td><td>필드별 오류 키, <code>aria-invalid</code></td><td>오류 문구와 빨간 테두리, 성공 메시지</td></tr>
+        <tr><td>언어 필터</td><td>필터 버튼 click</td><td><code>selected</code></td><td>보이는 카드와 개수</td></tr>
+        <tr><td>한·영 전환</td><td>언어 버튼 click</td><td><code>language</code> (+ localStorage)</td><td><code>data-i18n</code> 문구 전체, 카드 다시 그리기</td></tr>
+        </tbody></table>`},
+    {q:'다크 모드 하나를 처음부터 끝까지 설명해 보세요.',
+     a:`<ul><li><b>이벤트</b>: 테마 버튼 <code>click</code></li>
+        <li><b>상태 변경</b>: 현재 테마를 읽어 반대 값(<code>chosenTheme</code>)을 정하고, <code>applyTheme</code>으로 <code>&lt;html data-theme&gt;</code>에 반영, <code>localStorage</code>에 저장</li>
+        <li><b>DOM 업데이트</b>: CSS의 <code>[data-theme="dark"]</code>가 변수 값을 바꾸고, 모든 요소가 변수를 쓰므로 한 번에 색이 바뀝니다. 버튼의 <code>aria-pressed</code>도 함께 바뀝니다.</li>
+        <li><b>복원</b>: 새로고침하면 시작할 때 localStorage 값을 읽어 같은 <code>applyTheme</code>을 호출합니다. 저장소를 못 쓰는 환경을 위해 <code>try/catch</code>로 감쌌습니다.</li></ul>`,
+     code:{file:'docs/js/main.js', src:`const applyTheme = (theme) => {
+  root.dataset.theme = theme;
+  themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
+};
+
+themeButton.addEventListener('click', () => {
+  const chosenTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(chosenTheme);
+  try { localStorage.setItem('portfolio-theme', chosenTheme); } catch {}
+});`}},
+    {q:'renderProjects처럼 "그리는 함수"를 하나로 모은 이유는요?',
+     a:`<p>상태가 바뀌는 곳이 여러 군데여도(첫 로드, 재시도, 언어 전환) 화면을 그리는 코드는 한 곳이라, 어떤 경로로 와도 같은 상태면 같은 화면이 나옵니다.</p>
+        <p>실제로 언어 버튼을 누르면 API를 다시 부르지 않고, 저장해 둔 상태 그대로 <code>renderProjects(projectState, projectRepositories)</code>만 다시 호출해 카드를 새 언어로 그립니다. 상태와 그리기를 분리했기 때문에 가능한 일입니다.</p>`,
+     code:{file:'docs/js/main.js', src:`const renderProjects = (state, repositories = []) => {
+  projectState = state;
+  projectRepositories = repositories;
+  projectStatus.textContent = translate(state);
+  projectGrid.setAttribute('aria-busy', String(state === 'loading'));
+  retryButton.hidden = state !== 'error';
+  drawCards(repositories);
+};`}},
+    {q:'이 구조가 다음 미션인 React와 어떻게 연결되나요?',
+     a:`<ul><li><code>let projectState</code> + <code>renderProjects(...)</code> → React의 <code>const [state, setState] = useState()</code>. setState를 부르면 React가 다시 그려 줍니다.</li>
+        <li><code>projectCard({ name, … })</code>처럼 데이터를 받아 HTML을 돌려주는 함수 → React <b>컴포넌트</b>와 props 구조분해</li>
+        <li><code>repositories.map(projectCard)</code> → JSX 안의 <code>{repos.map(repo =&gt; &lt;Card … /&gt;)}</code></li>
+        <li>직접 하던 <code>innerHTML</code> 교체, <code>classList</code> 조작 → React가 바뀐 부분만 계산해 대신 처리</li></ul>
+        <p>한 가지 차이: 이 사이트에서 테마 상태는 JS 변수가 아니라 DOM(<code>data-theme</code>)에 들어 있습니다. React에서는 상태를 JS에 두고 DOM은 결과로만 다룹니다.</p>`}
+  ],
+  follow:'스크롤 버튼도 이 흐름인가요? 그렇습니다. scroll 이벤트 → <code>window.scrollY</code> 값 → 60px·300px 기준으로 <code>.scrolled</code> 클래스와 <code>hidden</code> 속성을 바꿉니다. 별도 변수 없이 브라우저 값을 그대로 상태로 쓰는 경우입니다.'
+}
+];
+
+document.getElementById('goals').innerHTML = goals.map(g => `
+<section class="band goal" id="${g.id}" aria-labelledby="${g.id}-t">
+  <div class="in">
+    <div class="head">
+      <p class="tag">${g.tag}</p>
+      <h2 id="${g.id}-t">${g.title}</h2>
+      <p class="quote">${g.quote}</p>
+      <div class="key"><strong>핵심 한 줄</strong>${g.key}</div>
+    </div>
+    <div>
+      <ol class="qa">${g.qa.map(x => `
+        <li><h3>${x.q}</h3>
+          <div class="ans" tabindex="-1">${x.a}${x.code ? `
+            <div class="snip"><header><span>${x.code.file}</span><button type="button" class="copy">복사</button></header><pre><code>${esc(x.code.src)}</code></pre></div>` : ''}
+          </div></li>`).join('')}
+      </ol>
+      <p class="follow"><b>꼬리 질문</b> · ${g.follow}</p>
+    </div>
+  </div>
+</section>`).join('');
+
+/* ---------- 연습 모드 ---------- */
+const practice = document.getElementById('practice');
+practice.addEventListener('click', () => {
+  const on = document.body.classList.toggle('practice');
+  practice.setAttribute('aria-pressed', String(on));
+  practice.textContent = on ? '답 모두 보기' : '답 가리고 연습하기';
+  document.querySelectorAll('.ans').forEach(a => {
+    a.classList.remove('show');
+    if (on) { a.setAttribute('tabindex', '0'); a.setAttribute('role', 'button'); a.setAttribute('aria-label', '눌러서 답 보기'); }
+    else { a.setAttribute('tabindex', '-1'); a.removeAttribute('role'); a.removeAttribute('aria-label'); }
+  });
+});
+const reveal = a => { if (document.body.classList.contains('practice') && !a.classList.contains('show')) { a.classList.add('show'); a.removeAttribute('role'); a.removeAttribute('aria-label'); } };
+document.addEventListener('click', e => { const a = e.target.closest('.ans'); if (a) reveal(a); });
+document.addEventListener('keydown', e => { const a = e.target.closest?.('.ans'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reveal(a); } });
+
+/* ---------- 복사 ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.closest('.snip').querySelector('pre').textContent); b.textContent = '복사됨'; }
+  catch { b.textContent = '복사 안 됨'; }
+  setTimeout(() => { b.textContent = '복사'; }, 1500);
+});
+
+/* ---------- 흐름 데모 ---------- */
+const $ = id => document.getElementById(id);
+const steps = [$('s1'), $('s2'), $('s3')];
+const ctl = $('ctl'), mini = $('mini');
+const demo = { theme: 'light', api: 'loading', email: '' };
+let timers = [];
+
+const setSteps = (t, c) => {
+  ['s1','s2','s3'].forEach((s, i) => { $(s + 't').textContent = t[i]; $(s + 'c').textContent = c[i]; });
+};
+const pulse = () => {
+  timers.forEach(clearTimeout); timers = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  steps.forEach(s => s.classList.remove('on'));
+  if (reduce) { steps.forEach(s => s.classList.add('on')); return; }
+  steps.forEach((s, i) => timers.push(setTimeout(() => { steps.forEach(x => x.classList.remove('on')); s.classList.add('on'); }, i * 450)));
+  timers.push(setTimeout(() => steps.forEach(x => x.classList.remove('on')), 1700));
+};
+
+const views = {
+  theme: {
+    setup() {
+      ctl.innerHTML = '<button type="button" id="d-theme">테마 버튼 클릭</button>';
+      $('d-theme').addEventListener('click', () => { demo.theme = demo.theme === 'dark' ? 'light' : 'dark'; this.draw(); pulse(); });
+      this.draw();
+    },
+    draw() {
+      const t = demo.theme;
+      setSteps(['테마 버튼 click', `theme: '${t}'`, t === 'dark' ? '어두운 색 변수 적용' : '밝은 색 변수 적용'],
+        ["themeButton.addEventListener('click', …)", `root.dataset.theme = '${t}'`, '[data-theme="dark"] { --bg: … }']);
+      mini.className = 'mini' + (t === 'dark' ? ' dark' : '');
+      mini.innerHTML = `<strong>PuffyCrispy</strong><p style="margin:.4em 0 0">지금 테마: ${t === 'dark' ? '다크' : '라이트'} · localStorage에 '${t}' 저장</p>`;
+    }
+  },
+  api: {
+    setup() {
+      ctl.innerHTML = '<button type="button" data-r="success">응답: 저장소 3개</button><button type="button" class="alt" data-r="empty">응답: 빈 배열</button><button type="button" class="alt" data-r="error">응답: 403 레이트 리밋</button>';
+      ctl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => this.run(b.dataset.r)));
+      demo.api = 'loading'; this.draw();
+    },
+    run(result) {
+      timers.forEach(clearTimeout);
+      demo.api = 'loading'; this.draw(); pulse();
+      timers.push(setTimeout(() => { demo.api = result; this.draw(); pulse(); }, 900));
+    },
+    draw() {
+      const s = demo.api;
+      const dom = { loading: '"Loading…" 표시', success: '카드 3장 렌더링', empty: '"표시할 프로젝트가 없습니다"', error: '오류 문구 + 재시도 버튼' }[s];
+      const ev = s === 'loading' ? 'fetchProjects() 시작' : (s === 'error' ? 'response.ok === false → catch' : 'await response.json()');
+      setSteps([ev, `projectState: '${s}'`, dom], [s === 'loading' ? "renderProjects('loading')" : 'await fetch(endpoint)', `renderProjects('${s}'${s === 'error' ? '' : ', repositories'})`, s === 'success' ? "visible.map(projectCard).join('')" : 'projectStatus.textContent = translate(state)']);
+      mini.className = 'mini';
+      mini.innerHTML = s === 'loading' ? '<p>Loading…</p>'
+        : s === 'success' ? '<div class="cards"><span>portfolio ↗<br>★ 5</span><span>todo-app ↗<br>★ 3</span><span>notes ↗<br>★ 2</span></div>'
+        : s === 'empty' ? '<p>표시할 프로젝트가 없습니다</p>'
+        : '<p>프로젝트를 불러올 수 없습니다</p><div class="ctl"><button type="button" id="d-retry">다시 시도</button></div>';
+      if (s === 'error') $('d-retry').addEventListener('click', () => this.run('success'));
+    }
+  },
+  form: {
+    setup() {
+      ctl.innerHTML = '<span class="note">아래 입력란에 직접 이메일을 입력해 보세요.</span>';
+      mini.className = 'mini';
+      mini.innerHTML = '<label for="d-email">이메일</label><input id="d-email" type="email" autocomplete="off" aria-describedby="d-email-err"><p class="err" id="d-email-err"></p>';
+      const input = $('d-email');
+      input.value = demo.email;
+      input.addEventListener('input', () => { demo.email = input.value; this.draw(); pulse(); });
+      this.draw();
+    },
+    draw() {
+      const v = demo.email.trim();
+      const err = !v ? 'required' : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'invalidEmail' : '');
+      const msg = { required: '필수 입력 항목입니다', invalidEmail: '이메일 형식이 올바르지 않습니다', '': '' }[err];
+      setSteps(['email input', `error: '${err}'`, err ? '오류 문구 표시, 빨간 테두리' : '오류 문구 지움'],
+        ["field.addEventListener('input', …)", "validate(field) → error 계산", `aria-invalid="${Boolean(err)}"`]);
+      const input = $('d-email');
+      input.setAttribute('aria-invalid', String(Boolean(err) && v !== ''));
+      $('d-email-err').textContent = v === '' ? '' : msg;
+    }
+  }
+};
+
+const tabs = document.querySelectorAll('.tabs button');
+tabs.forEach(b => b.addEventListener('click', () => {
+  tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  timers.forEach(clearTimeout); steps.forEach(s => s.classList.remove('on'));
+  views[b.dataset.tab].setup();
+}));
+views.theme.setup();
+}
+</script>
+</body>
+</html>
