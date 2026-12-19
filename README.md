@@ -4,6 +4,8 @@ PuffyCripsy의 자기소개, 기술 스택, GitHub 프로젝트를 한 페이지
 
 **[배포된 포트폴리오 열기](https://puffycripsy.github.io/AllinOne-1-1/)**
 
+**[과제 목표 문답 학습 페이지 열기](https://puffycripsy.github.io/AllinOne-1-1/study_goals.html)**
+
 ## 사용 기술
 
 | 기술 | 적용 내용 |
