@@ -7,6 +7,10 @@ const projectDescriptions = new Map([
     ko: '이동평균선, RSI, 거래량으로 삼성전자 주가를 살펴본 Python 분석 리포트.',
     en: 'A Python analysis of Samsung Electronics stock using moving averages, RSI, and trading volume.',
   }],
+  ['AllinOne-1-1', {
+    ko: 'JavaScript로 구현한 반응형 개인 포트폴리오. GitHub API 연동, 다크 모드, 한·영 전환 및 스크롤 애니메이션 지원.',
+    en: 'A responsive portfolio built with JavaScript. It features GitHub API integration, dark mode, Korean and English language options, and scroll animations.',
+  }],
   ['E1-1-dev-workstation', {
     ko: 'WSL2에 개발 환경을 구축하고 Docker로 NGINX를 실행한 실습 기록.',
     en: 'A WSL2 development setup with hands-on Docker and NGINX exercises.',
